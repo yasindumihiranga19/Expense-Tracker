@@ -1,0 +1,77 @@
+.item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.item:last-child {
+  border-bottom: none;
+}
+
+.details {
+  min-width: 0;
+}
+
+.title {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--font-sm);
+  color: var(--color-text-muted);
+}
+
+.pill {
+  padding: 0 var(--space-2);
+  border-radius: 999px;
+  background: var(--color-pill-bg);
+  color: var(--color-text);
+}
+
+.meta time {
+  white-space: nowrap;
+}
+
+.amount {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.deleteButton {
+  padding: 6px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--color-danger);
+  font-size: var(--font-sm);
+  cursor: pointer;
+}
+
+.deleteButton:hover {
+  background: var(--color-danger-bg);
+}
+
+/* Small phones: amount and Delete move under the title */
+@media (max-width: 480px) {
+  .item {
+    grid-template-columns: 1fr auto;
+    row-gap: var(--space-1);
+  }
+
+  .details {
+    grid-column: 1 / -1;
+  }
+
+  .amount {
+    text-align: left;
+  }
+}
